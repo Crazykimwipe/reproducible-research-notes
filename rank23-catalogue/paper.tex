@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\mathrm{GL}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\urlstyle{same}
+\title{\vspace{-13mm}A catalog of 62,029 matrix multiplication schemes\\ misses the 55-addition algorithm}
+\author{}
+\date{Research draft \enspace$\cdot$\enspace 2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+\begin{abstract}\noindent
+Two $3\times3$ matrices can be multiplied with 23 bilinear products and 55 additions in the standard basis. We prove a lower bound of 57 additions throughout the sandwich-equivalence orbits of Perminov's 62,029 rank-23 schemes, even with arbitrary characteristic-zero scalars at zero cost. An explicit 59-addition circuit gives an upper bound for the catalog minimum. Projective coordinate grids reduce the continuous search at budget 56 to two schemes. Exact line intersections exclude the remaining cases. Among all replacements of two terms of the published 55-addition scheme in its given basis, only the original decomposition, up to reordering and scaling, can attain 55.
+\end{abstract}
+
+\section*{Record cost and equivalence classes}
+Perminov released 62,029 rational schemes with pairwise distinct rank patterns~[1]. This makes them inequivalent. The converse fails. Two inequivalent schemes may share the same multiset of triples of factor-matrix ranks, taken up to permutation of the three slots. We ask whether any orbit represented in this catalog can realize the published additive record~[2,3].
+
+\begin{theorem}
+Let $K$ be a field of characteristic zero. For each listed decomposition, every scheme obtained by the $\GL_3(K)^3$ sandwich action, term permutations, term rescalings preserving the tensor, and the symmetries permuting the three slots requires at least 57 binary linear gates in the three-stage, standard-basis model defined below.
+\end{theorem}
+
+An input circuit forms the 23 left linear factors, another forms the right factors, and a final circuit applies the specified linear output map to the 23 products. An addition gate may compute $\alpha u+\beta v$ for any $\alpha,\beta\in K$, with free scalings, copies and fan-out. Multiplication of the pairs counts separately as 23 bilinear products. Normal input and output entries are taken in the usual matrix-unit bases. The result concerns the stated orbits and model. Other rank-23 decompositions, alternative external bases supplied for free, and asymptotic or wall-clock complexity are separate questions.
+
+\newpage
+\section*{A necessary number of free directions}
+In cyclic convention the three faces of a decomposition are matrices of 23 linear factors with nine entries each. For face $i$, let $D_i$ be its set of distinct projective factor directions. Allowing free scalings is what permits us to count a direction only once. Fix a basis frame for each of the three underlying three-dimensional spaces. Let $b_i$ be the number of targets in $D_i$ that are basis directions of its nine-dimensional matrix space. Each remaining direction must appear as the output of a binary gate at least once.
+
+For the output face we apply the linear-circuit transposition theorem~[4]. If a linear map from $n$ to $m$ has no zero rows or columns, its optimal addition count equals that of its transpose plus $n-m$. In a pruned two-input gate graph, transposition sums the adjoints of all uses at each active node. Counting outgoing incidences counts the two input edges per gate and the $m$ output edges. Subtracting one at each of the $n$ input nodes and each gate gives $g+m-n$ additions for the transposed graph. Applying the same argument in the opposite direction gives equality of optima. Here every product has a nonzero output factor, and the matrix multiplication tensor has full output flattening rank nine. The output circuit costs 14 more than the circuit generating its factor directions from nine variables. Hence
+\[
+       \mathrm{cost}\ \ge\ 14+\sum_{i=1}^{3} (|D_i|-b_i).
+\]
+In particular, a budget $h$ needs at least $14+\sum_i |D_i|-h$ free directions in the three faces together.
+
+\textbf{Grids in projective space.} A free direction is a rank-one matrix $xy^{\mathsf T}$. Its column and row lines are unique, including after scalar extension. Store such targets as edges of a bipartite graph on these two sets of lines. The free directions on a face lie in a grid with at most three row lines and three column lines. Maximizing the edges covered by three lines on each side gives an upper bound for $b_i$. Independent maximization for the three faces leaves 343 catalog entries at $h=55$.
+
+The actual three grids must fit the same three frames. Write $P_1,P_2,P_3$ for unordered independent triples of primal lines and $P_i^*$ for their dual triples. The matrix units on face $i$ are the nine lines $x y^{\mathsf T}$ with $x\in P_i$ and $y\in P_{i+1}^*$ (indices cyclic). Term order and nonzero individual scalings do not change these sets. The bound sums the three face costs and adds the same 14 in every orientation. The slot permutations, including those accompanied by transposition, permute the faces or interchange primal and dual frames, so the search covers them all.
+
+\newpage
+\section*{Certifying a search over infinitely many bases}
+For each face, enumerate the subsets of at most three observed column lines and three observed row lines. Keep independent subsets and count their incident target edges. An actual frame of sufficient score appears in this enumeration by taking exactly the endpoints of its free edges. At each shared index space, a primal and a dual subset must pair as part of a diagonal pairing after relabeling. Each selected line can have nonzero pairing with at most one opposite selected line. If $p$ and $q$ are the two subset sizes and $m$ is the number of nonzero pairings, then $p+q-m\le 3$. Using this necessary test can only retain extra cases.
+
+Three primal lines fix the frame. Three dual lines fix it by duality. With two lines on each side and two matches, the missing primal line is the common kernel of the two dual lines. We retain configurations outside these rules. Up to 55 additions every qualifying configuration fixes all three frames. These recovered frames are rational even if the basis search takes place over $\mathbb C$.
+
+\textbf{Closing each remaining frame.} Start with the nine matrix-unit directions. Repeatedly include every remaining target in the span of two available directions. If this process fails to reach all targets, any linear circuit must create at least one intermediate direction outside the initial and target sets. Increase that face's lower bound by one. When closure reaches every target, the order in which they enter gives one gate per initially missing direction.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Addition budget & 54 & 55 & 56\\\midrule
+Catalog entries & 62,029 & 62,029 & 62,029\\
+Pass the three separate grid bounds & 72 & 343 & 1,487\\
+Distinct fixed triples, counted across entries & 16 & 94 & 442\\
+Partial configurations with a free frame & 0 & 0 & 3\\
+Fixed triples surviving initial closure & 0 & 0 & 1\\
+Entries surviving all tests & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The incidence tests use ranks, projective equality and vanishing of minors with rational entries. They give the same answers in every characteristic-zero extension. At 56 the unresolved configurations belong to two catalog entries. We use the additional tests on the next page to obtain the last row.
+
+\newpage
+\section*{The last two catalog entries}
+For a partial configuration take the selected endpoints to be exactly the endpoints of the free target edges. Every actual frame has a configuration of this kind, including when it has a larger set of free edges than some other candidate. The three partial configurations at budget 56 have a direction-count lower bound of 56. Each fixes the two frames on one face. On that face, closure from its known nine basis directions misses targets, raising the bound by at least one in every completion of the partial configuration.
+
+The remaining fixed triple has 16, 11 and 12 nonbasis directions. In each face compute the zero-helper closure $S$ of the unit directions under the target additions. Suppose that just one line $H$ outside the units and targets suffices. Its gate takes operands $a,b\in S$. The first target $t\notin S$ subsequently reached must then be in the span of $H$ and some $v\in S$. Hence
+\[
+ H\ \in\ \PP\langle a,b\rangle\cap\PP\langle v,t\rangle .
+\]
+The lines cannot coincide, since $t$ would already belong to $S$. Each intersection is therefore empty or a single rational projective point. Trying each such helper and closing again gives 8, 6 and 18 candidates on the three faces. The numbers of candidates reaching every target are 8, 0 and 0, respectively. All three faces failed their zero-helper test. These bring the fixed triple's additive lower bound to $14+(16+1)+(11+2)+(12+2)=58$. This completes the proof of Theorem~1.
+
+\section*{All two-term moves from the record}
+\begin{theorem}
+Fix the published \texttt{cn122} decomposition in its standard coordinates over any field of characteristic zero. Keep any 21 terms fixed and replace the other two by at most two rank-one terms with the same sum. A decomposition attaining at most 55 additions must agree with the original up to term order and scalar changes within terms.
+\end{theorem}
+
+For 244 of the 253 term pairs the two factors are independent in each of the three slots. Flatten along the first slot. In the resulting span of $b_1\otimes c_1$ and $b_2\otimes c_2$, the only rank-one directions are the two original ones, as a two-by-two diagonal matrix has determinant equal to the product of its diagonal entries. The two terms are then recovered up to order and scalings.
+
+The other nine pairs each share one factor. The remaining two factor pairs are independent. Flattening forces the shared line in any two-term decomposition. In the other two slots one may choose any basis of a rank-two matrix and its uniquely paired dual basis.
+
+\newpage
+\section*{Finite representatives for a continuous two-term move}
+After removing the shared factor and absorbing its scalar, write the rank-two matrix as $b\otimes c+d\otimes e$. Any alternative choice is indexed by two distinct points $p=[s:t]$ and $q=[u:v]$ on a projective line. The new first factors point along $s b+t d$ and $u b+v d$. Their companions are $(v c-u e)/(sv-tu)$ and $(-t c+s e)/(sv-tu)$. Thus ignoring scales and order, the same two parameters index the moving directions on both faces, along $s b+t d$ on the first and $t c-s e$ on the second.
+
+The direction-count and zero-helper closure tests depend only on coincidences and collinearity of the unit and target directions. There are at most two moving points on either face. One moving point lying in the span of one or two fixed directions is either an identity, impossible, or a single rational exceptional parameter. Two distinct moving points span their whole pencil, so collinearity with a fixed point is independent of their positions. Take the union of exceptional parameters from both faces. Every incidence type is covered by all unordered pairs drawn from these exceptions and two further distinct generic points.
+
+Across the nine pencils this gives 82 representative pairs. The 55-addition test leaves just the original pair of coordinate axes in every pencil. Both axes are checked to be exceptional points individually, ensuring that each surviving pair represents only its original directions. A separate implementation calculates the exceptions with exterior products, constructs lines through all pairs for closure, and verifies the rank-two matrix identity after clearing its determinant at each representative. The identity move attains 55 in the published circuit~[2]. This proves Theorem~2.
+
+\textbf{Scope of isolation.} Theorem~2 fixes the other 21 terms and the external matrix-unit bases. Changing three or more terms together, or performing further changes of basis while a pair varies, are different families. Theorem~1 allows arbitrary sandwich basis changes on its own specified catalog entries.
+
+\newpage
+\section*{Checks, the record circuit, and prior work}
+Two implementations read different formats in the pinned archive. One parses the plain-text factors, maximizes each grid bound by counting column degrees, and joins configurations selected per face. The other reads JSON and the index, tries row and column subsets directly, and constructs primal and dual frames per index space before joining them. Its span test uses $3\times3$ minors. Both implementations use integer arithmetic after clearing denominators. The archive contains 21,585 ternary, 22,130 other integer and 18,314 rational entries.
+
+Karunaratne and Idamekorala~[2] give a 55-addition circuit for the \texttt{cn122} tensor. Our replay checks its 13 left, 14 right and 28 output gates and all 729 tensor coefficients over the integers. In the projective-frame test its identity frame survives the 55 budget. Sidebottom~[3] studied the same circuit and gave orbit bounds on the Heule--Kauers--Seidl collection. Perminov's later collection uses one representative for each rank pattern present in the dataset. It includes many patterns outside that earlier collection and can select another orbit within a known pattern.
+
+The record decomposition has 20 distinct projective directions on each face. The catalog representative with its rank pattern has 19, 20 and 22 directions, up to permutation. These counts survive base extension and sandwich equivalence. We also checked all 45,219,141 tensor coefficients and the independence of the 23 product forms in each of the three orientations of every entry. Thus holding an entry's product forms fixed determines its linear output map uniquely.
+
+For the catalog entry whose identifier begins \texttt{46468efd}, an integer circuit with 15 left, 15 right and 29 output additions gives an upper bound of 59. A separate check compares all 729 coefficients of each of its 23 terms with the archived scheme and replays its gates. The catalog minimum therefore belongs to $\{57,58,59\}$. We found no circuit of cost 57 or 58 in our finite constructive searches.
+
+\textbf{Reproduction.} Run \texttt{python verify-rank23.pyz} to replay both circuits and the two-term certificate. Adding \texttt{--archive} and the downloaded archive path reruns the independent catalog lower-bound proof. The input is
+\href{https://github.com/dronperminov/rank23_3x3_dataset/tree/500c2942cf213d8506a9be76118d3c8d06ba5c05}{Perminov's GitHub archive at revision 500c2942}. The SHA-256 of the downloaded archive is
+\begin{center}\small\ttfamily
+642f9ab1ef307138ee9a85d4cafb32b2\\
+d945d7ccb868da1a3a2fd1a9a5cb882c
+\end{center}
+
+\small
+\begin{enumerate}
+\item A. Perminov, \emph{So many ways to multiply $3\times3$ matrices: A large dataset of rank-23 schemes}, 2026. \href{https://arxiv.org/abs/2611.31155}{arXiv:2611.31155}.
+\item S. Karunaratne and A. Idamekorala, \emph{55 additions suffice for $3\times3$ matrix multiplication at rank 23}, 2026. \href{https://arxiv.org/abs/2607.28676}{arXiv:2607.28676}.
+\item G. Sidebottom, \emph{A 55-addition rank-23 scheme for $3\times3$ matrix multiplication via exact two-sided minimization}, 2026. \href{https://arxiv.org/abs/2610.27451}{arXiv:2610.27451}.
+\item M. Kaminski, D. G. Kirkpatrick and N. H. Bshouty, \emph{Addition requirements for matrix and transposed matrix products}, Technical Report 86-17, 1986. \href{https://www.cs.ubc.ca/sites/default/files/tr/1986/TR-86-17.pdf}{University of British Columbia}.
+\end{enumerate}
+\end{document}

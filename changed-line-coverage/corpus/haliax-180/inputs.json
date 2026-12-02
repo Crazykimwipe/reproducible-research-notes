@@ -1,0 +1,78 @@
+{
+  "base": "7b0fd0985a8ab4cb717339d60e7da1eeeedd01db",
+  "head": "584e92511664d27cc0ba784f31b8f9dcbb3275b4",
+  "path": "src/haliax/core.py",
+  "git_object_ids": [
+    "048deebbc4770ab888346921fd3c3714d8972376",
+    "095277a94d46d61c46be7ad95bc346d0adc5ef51",
+    "24ff5432fbf1b1e79caf0b0a371ea99787b4519c",
+    "4ac3ee802a38c138e95d8d57ce27d1d4c0b361d5",
+    "4e6a19fec88b24c338a58ade5404013006e80704",
+    "5603ef375c71f2595a52c45196e95521b6e28cec",
+    "584e92511664d27cc0ba784f31b8f9dcbb3275b4",
+    "6faf14a9b32c488443cf63de30b7a837b5bfee15",
+    "7b0fd0985a8ab4cb717339d60e7da1eeeedd01db",
+    "8bab34408e36b4d3ab8da4d137e26c035c45cf71",
+    "b0887f529ce8412e34bdd4ef143ca15555c78810",
+    "b66da71c54a5a5585ebc479ec04363d648c994ab",
+    "c6a94bd1e96d9746dbc37ebb6e070444a6b7207e",
+    "c95a9257f8288d2a80acba4adb08b138bdfd0a11",
+    "cea1d856a28ef17341c7bf063c7617afe0701c2b",
+    "cf6f47530a7f9c205258b9b5cfb661df65f0a2c2",
+    "ddedcaa4159b9506017889d4aac7da61cdb711a4",
+    "e38cf0deedf65a1d612ca2fcf2f2f078512692fc",
+    "e3ef7d06717170aa8574870a3c799a8e49d9d17f"
+  ],
+  "files": {
+    "coverage.xml": {
+      "bytes": 200274,
+      "sha256": "2bfc5d5f2650d1de3461377e941a5fe852bb86d799f19de469a7b9d8dafcce41",
+      "source": "https://raw.githubusercontent.com/SageSELab/Agentic-Pull-Request-Test-Coverage/8bd7ca541a19f549692d945ff0981c8a4560a8b3/python-pr-analysis/after-pr-coverage-report/3249196962.xml"
+    },
+    "author.diff": {
+      "bytes": 3802,
+      "sha256": "684a3dfcb7fbf3d9b76715d4760eda0dbe0244c6e5831dd86a46b45389689fa1",
+      "source": "https://raw.githubusercontent.com/SageSELab/Agentic-Pull-Request-Test-Coverage/8bd7ca541a19f549692d945ff0981c8a4560a8b3/python-pr-analysis/py-pr-patches/3249196962.diff"
+    },
+    "diff_cover-11.0.5-py3-none-any.whl": {
+      "bytes": 64096,
+      "sha256": "8249318eac961dffd034c6ec055b0cd975c4f2f4157430790816a696f19c4cd0",
+      "source": "https://files.pythonhosted.org/packages/1c/f2/268f60b3ba3047b28ac5a0262df3de48fb7d808dbfa159567318cd118dc5/diff_cover-11.0.5-py3-none-any.whl"
+    },
+    "chardet-5.2.0-py3-none-any.whl": {
+      "bytes": 199385,
+      "sha256": "e1cf59446890a00105fe7b7912492ea04b6e6f06d4b742b2c788469e34c82970",
+      "source": "https://files.pythonhosted.org/packages/38/6f/f5fbc992a329ee4e0f288c1fe0e2ad9485ed064cac731ed2fe47dcc38cbf/chardet-5.2.0-py3-none-any.whl"
+    },
+    "jinja2-3.1.6-py3-none-any.whl": {
+      "bytes": 134899,
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "source": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl"
+    },
+    "pluggy-1.6.0-py3-none-any.whl": {
+      "bytes": 20538,
+      "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+      "source": "https://files.pythonhosted.org/packages/54/20/4d324d65cc6d9205fabedc306948156824eb9f0ee1633355a8f7ec5c66bf/pluggy-1.6.0-py3-none-any.whl"
+    },
+    "pygments-2.19.2-py3-none-any.whl": {
+      "bytes": 1225217,
+      "sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+      "source": "https://files.pythonhosted.org/packages/c7/21/705964c7812476f378728bdf590ca4b771ec72385c533964653c68e86bdc/pygments-2.19.2-py3-none-any.whl"
+    },
+    "markupsafe-3.0.3.tar.gz": {
+      "bytes": 80313,
+      "sha256": "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698",
+      "source": "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz"
+    },
+    "haliax-LICENSE": {
+      "bytes": 11349,
+      "sha256": "6c989acbb367e521d0da7ff86484f7004d16d511aae0eee9c4e029801b1a4fae",
+      "source": "https://raw.githubusercontent.com/stanford-crfm/haliax/584e92511664d27cc0ba784f31b8f9dcbb3275b4/LICENSE"
+    },
+    "git-objects.pack": {
+      "bytes": 22833,
+      "sha256": "3c0242454c1cdd4e64eb1cf8f23b8e847ddead95e9e8d11470039d1d06a784f5",
+      "source": "https://github.com/stanford-crfm/haliax.git"
+    }
+  }
+}

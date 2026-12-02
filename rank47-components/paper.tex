@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\OO}{\mathcal O}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\urlstyle{same}
+\title{\vspace{-14mm}Five characteristic-two components of the scheme of\\47-product matrix multiplication algorithms}
+\author{}
+\date{Research draft \enspace$\cdot$\enspace 2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+\begin{abstract}\noindent
+For five published decompositions of the $4\times4$ matrix multiplication tensor into 47 products over $\F_2$, we determine the completed local ring of the integral scheme of ordered decompositions. At each representative it is $\F_2[[t_1,\ldots,t_{139}]]$ as a $\Z$-algebra. The resulting five orbit closures are distinct vertical components, distinguished by dependent triples of projective factors. The computation uses a checked obstruction modulo four and a full set of orbit tangents. Together these give the local ring through a transverse slice. The characteristic-zero rank-47 existence problem remains open.
+\end{abstract}
+
+\section*{The five points}
+Write $V=\mathrm{Mat}_{4}$ over $\Z$ with its ordered matrix-unit basis. Put
+\[
+ T=\sum_{i,j,k=0}^{3} E_{ij}\otimes E_{jk}\otimes E_{ki},\qquad
+ F(x)=\sum_{s=1}^{47} A_s\otimes B_s\otimes C_s .
+\]
+Let $X\subset\mathbb A^{2256}_{\Z}$ be the affine scheme cut out by the 4,096 entries of $F(x)-T$. The coordinates are the three factor matrices of each of the 47 ordered summands. The group $G=\GL_4^3\times\Gm^{94}$ acts on $X$. Its three matrix factors send each triple to
+\[
+ (P A_sQ^{-1},\, Q B_sR^{-1},\, R C_sP^{-1}).
+\]
+The remaining factors multiply a triple by $(u_s,v_s,(u_sv_s)^{-1})$. These operations preserve the tensor equation over any commutative ring.
+
+\begin{theorem}
+For each of the representatives AT47, KM47, C3, C4 and C5 in Table~6 of Tomar's preprint~[1], the completed local $\Z$-algebra of $X$ at that $\F_2$-point is
+\[
+       \widehat{\OO}_{X,x}\ \simeq\ \F_2[[t_1,\ldots,t_{139}]] .
+\]
+In particular $2=0$ on a Zariski neighbourhood of each point in $X$. The five orbit closures give distinct components supported in characteristic two, geometrically irreducible in the special fibre.
+\end{theorem}
+
+AlphaTensor supplies a 47-product binary formula~[2]. Over the rationals a 48-product formula is known~[3]. Earlier work tested lifting more than 100,000 rank-47 schemes to modulus four~[4]. Cloudroom's Theorem~4 excludes integral lifts over finite ramified $2$-adic extensions at AT47 and KM47~[5]. Zaru reports mod-four obstructions at AT47 and the scheme identified with C5 in~[1,7]. Here we determine the complete local algebras at five specified points and distinguish their components. Exhaustiveness for rank 47 over $\F_2$ remains open.
+
+\newpage
+\section*{From one obstructed lift to the local ring}
+\begin{lemma}
+Let $X\subset\mathbb A^N_{\Z}$ be defined by polynomial equations $f$. Let $x\in X(\F_2)$ and choose an integral representative $\widetilde x$ of its coordinates. Suppose a group acting on the ambient space preserves $X$ scheme-theoretically and provides $d$ formal parameters over $\Z_2$ at the identity whose independent orbit tangents span $\ker J$, where $J=Df(x)$ over $\F_2$. If $x$ has no lift to $X(\Z/4)$, then the completed local ring at $x$ is $\F_2[[t_1,\ldots,t_d]]$ as a $\Z$-algebra.
+\end{lemma}
+
+\begin{proof}
+Choose $N-d$ integral coordinate directions forming a complement modulo two to the orbit tangents. They give an affine slice $\widetilde x+Lz$. Let $g(t)$ be the product of the chosen group paths through the identity. The formal coordinate map
+\[
+             (t,z)\longmapsto g(t)\cdot(\widetilde x+Lz)
+\]
+has invertible linear part modulo two. It induces an isomorphism of the ambient completions over $\Z_2$. Its pullback identifies $X$ with the formal $t$-space times the equations on the slice, since the action and its inverse preserve $X$ over every test algebra.
+
+On the slice, $JL$ has full column rank $N-d$. Choose $N-d$ equations with an invertible square derivative. In $\Z_2[[z]]$ their constant terms lie in $2\Z_2$. The equations can replace the variables $z$ by the formal inverse function theorem over the complete local ring. Equivalently, Hensel iteration gives a unique solution $z_0\in(2\Z_2)^{N-d}$ of these equations, and quotienting by them leaves $\Z_2$. The other equations now give constants in $2\Z_2$. If they were all in $4\Z_2$, the coordinates $\widetilde x+Lz_0$ would provide a lift of $x$ modulo four. At least one constant therefore generates $2\Z_2$. The slice has completed ring $\F_2$, and restoring the $t$ variables proves the claim.
+\end{proof}
+
+For the action above the paths are explicit. Use $I+tE_{ij}$ in a chosen matrix factor, or $1+t$ in a term-scaling factor. Both are invertible over formal power series. Invariance holds scheme-theoretically since $F(gx)-T$ is obtained from $F(x)-T$ by an invertible linear transformation in the target tensor space.
+
+The first-order lift test also has a direct certificate. In the following formula $x_0$ denotes the coordinate lift with entries zero or one. Set
+\[
+     b=(F(x_0)-T)/2\bmod 2.
+\]
+The possible lifts modulo four are $x_0+2h$. Substitution gives the linear system $Jh=b$ over $\F_2$. A vector $w$ with $w^{\mathsf T}J=0$ and $w^{\mathsf T}b=1$ excludes every lift. A failed lift alone need not exclude ramified solutions. For example, $z^2=2$ at zero has no lift modulo four but has a solution in $\Z_2[\sqrt{2}]$. In the lemma, equality between the orbit tangent and the full tangent space supplies the extra hypothesis.
+
+\newpage
+\section*{Exact checks and the five components}
+The tensor identities, Jacobian ranks, orbit ranks and obstructing vectors are computed with exact binary arithmetic. The variable order in the first implementation is term, factor, matrix entry. Equation index $256a+16b+c$ corresponds to the three row-major matrix entries $(a,b,c)$, each numbered from zero. Each row of the following table gives the two ranks, the number of nonzero coordinates in a supplied dual witness $w$, and the sorted triple counts defined below.
+
+\begin{center}
+\IfFileExists{rank47-certificate-table.pdf}{\includegraphics[width=.88\linewidth]{rank47-certificate-table.pdf}}{%
+\begin{tabular}{lrrrr}\toprule
+Point & $\rank J$ & Orbit rank & $|w|$ & Dependent triples\\\midrule
+AT47 & 2117 &139&491&13, 21, 21\\
+KM47 & 2117 &139&258&5, 22, 23\\
+C3 &2117&139&598&7, 23, 23\\
+C4 &2117&139&592&7, 21, 21\\
+C5 &2117&139&261&3, 24, 24\\\bottomrule
+\end{tabular}}
+\end{center}
+
+For each column associated with a coordinate of $A_s$, the derivative is $E_a\otimes B_s\otimes C_s$, with the analogous derivatives in the other two positions. Each orbit vector is annihilated by $J$. Since $2256-2117=139$, the computed orbit tangent exhausts the kernel at all five points. The parity certificate excludes a lift modulo four. The lemma applies. Faithful flatness of the Noetherian local completion~[6] gives $2=0$ already in $\OO_{X,x}$. By localization it vanishes on some neighbourhood of $x$.
+
+For the component claim, the local ring at $x$ is regular of dimension 139. The special-fibre orbit under the connected group $G$ has dimension at least 139 by the rank of the orbit differential, and at most 139 by the local dimension. Its closure is therefore the unique component through $x$. It has a dense locally closed orbit, hence an open dense orbit. The same dimension argument holds after extension to $\overline{\F}_2$, and the connected split group is geometrically irreducible.
+
+In each of the three factor positions count the unordered dependent triples of its 47 projective points. All factor vectors in a position are distinct and nonzero. Over $\F_2$ dependence of three is precisely $a+b=c$. Matrix rank of each tested three-column matrix is unchanged on scalar extension. Projective rescaling, invertible linear maps, term reordering and sorting the three counts preserve this invariant. The five count triples differ. Their open dense orbits are distinct and hence cannot share an irreducible component. This proves the theorem.
+
+\textbf{Consequence for search.} An integral 47-term construction at a prime above two must specialize outside all five orbits. A reduction containing zero terms could yield an even shorter binary construction. A rational construction can also have poles in its factor coordinates. Neither possibility is eliminated by this calculation. The theorem concerns the ordered factor-coordinate scheme and does not impose a rank bound on its entire characteristic-zero fibre.
+
+\newpage
+\section*{Verification and sources}
+The accompanying scripts require only Python's standard library. Run
+\begin{center}\texttt{python lift.py}\qquad\texttt{python verify.py}\end{center}
+from the project directory. The first script computes the five certificates from the supplied table and checks a liftable Strassen decomposition as a positive control. The second script constructs the Jacobian by taking Kronecker products of full column vectors. It recovers $b$ as the second binary digit of each coefficient sum, verifies $w$ against all 2,256 columns, and computes the orbit rank from the transposed equations for infinitesimal stabilizers. It recomputes the invariants without importing the certificate-producing code. These finite checks establish the hypotheses used in the proof. The general commutative-algebra argument is given on page 2.
+
+The independent verifier is also distributed with its input and certificates in a single offline file. Run \texttt{python verify-rank47.pyz}. The input JSON was transcribed from the versioned representatives of~[1]. Its SHA-256 is
+\begin{center}\small\ttfamily
+19ed68cd80febfdfdf2049b8ff8bdebb\\
+fa73633180fed9cb28d39b69de651969
+\end{center}
+The obstruction supports are recorded in \texttt{lift-certificates.json}. Each support certifies a contradiction even with every binary coefficient free to change at the next order.
+
+\vspace{3mm}
+\begin{enumerate}
+\item T.\,S. Tomar, \emph{Local optimality of rank-47 schemes for $4\times4$ matrix multiplication over $\F_2$}, Table 6, 2026.
+\href{https://doi.org/10.5281/zenodo.24645836}{Versioned record} and
+\href{https://www.mefyi.com/papers/rank-47-local-optimality/rank-47-local-optimality.pdf}{author's manuscript}.
+\item A. Fawzi et al., \emph{Discovering faster matrix multiplication algorithms with reinforcement learning}, Nature 610, 47--53, 2022.
+\href{https://doi.org/10.1038/s41586-022-05172-4}{Publisher's article}.
+\item J.-G. Dumas, C. Pernet and A. Sedoglavic, \emph{A non-commutative algorithm for multiplying $4\times4$ matrices using 48 non-complex multiplications}, 2025, revised 2026.
+\href{https://arxiv.org/abs/2506.13242}{arXiv:2506.13242}.
+\item M. Kauers and J. Moosbauer, \emph{Flip graphs for matrix multiplication}, ISSAC 2023, 381--388.
+\href{https://arxiv.org/abs/2212.01175}{arXiv:2212.01175}.
+\item Cloudroom Math Campaign, \emph{Toward $\langle4,4,4\rangle$ in 47 multiplications}, October 2026, Section 3.5, Theorem 4.
+\href{https://github.com/matyasstoch/cloudroom-math/blob/c1afe73b1f6dc3175c702c72a7dffe36a9588ddb/manuscripts/004-4x4x4-rank47-negative-results/paper.md}{Fixed revision of the technical note}.
+\item The Stacks Project, \emph{Permanence of properties under completion}.
+\href{https://stacks.math.columbia.edu/tag/07NU}{Tag 07NU}.
+\item Zaru, \emph{FastMatrixF2}. The accompanying report tests lifting two specified 47-product schemes to modulus four.
+\href{https://github.com/big-brain-zaru/FastMatrixF2/tree/5fd32f680acf2a7708ea6a2d40d10f7e7537957c}{Fixed revision of the repository}.
+\end{enumerate}
+\end{document}

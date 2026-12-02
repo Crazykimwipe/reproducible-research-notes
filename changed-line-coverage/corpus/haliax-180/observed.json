@@ -1,0 +1,84 @@
+{
+  "repo": "stanford-crfm/haliax",
+  "pr": 180,
+  "base": "7b0fd0985a8ab4cb717339d60e7da1eeeedd01db",
+  "head": "584e92511664d27cc0ba784f31b8f9dcbb3275b4",
+  "path": "src/haliax/core.py",
+  "diff_cover": "11.0.5",
+  "xml_sha256": "2bfc5d5f2650d1de3461377e941a5fe852bb86d799f19de469a7b9d8dafcce41",
+  "runs": {
+    "U0": {
+      "hits": 15,
+      "measured": 19,
+      "display_percent": 78,
+      "exit_code": 1,
+      "added": 41,
+      "deleted": 17
+    },
+    "U1": {
+      "hits": 16,
+      "measured": 20,
+      "display_percent": 80,
+      "exit_code": 0,
+      "added": 41,
+      "deleted": 17
+    },
+    "U3": {
+      "hits": 16,
+      "measured": 20,
+      "display_percent": 80,
+      "exit_code": 0,
+      "added": 41,
+      "deleted": 17
+    },
+    "author": {
+      "hits": 16,
+      "measured": 20,
+      "display_percent": 80,
+      "exit_code": 0,
+      "added": 41,
+      "deleted": 17
+    },
+    "U0-function-context": {
+      "hits": 16,
+      "measured": 20,
+      "display_percent": 80,
+      "exit_code": 0,
+      "added": 41,
+      "deleted": 17
+    },
+    "diff-cover-default-context": {
+      "hits": 15,
+      "measured": 19,
+      "display_percent": 78,
+      "exit_code": 1
+    }
+  },
+  "git": "git version 2.50.0.windows.1",
+  "old_lines": 2096,
+  "new_lines": 2120,
+  "lcs_length": 2079,
+  "base_blob": "c6a94bd1e96d9746dbc37ebb6e070444a6b7207e",
+  "head_blob": "e38cf0deedf65a1d612ca2fcf2f2f078512692fc",
+  "only_added_at_U0": [
+    1684
+  ],
+  "only_added_at_U3": [
+    1698
+  ],
+  "switched_lines": {
+    "1684": {
+      "text": "",
+      "xml_hits": null
+    },
+    "1698": {
+      "text": "    all_axes = to_add + a.axes",
+      "xml_hits": 1
+    }
+  },
+  "suffix_control": {
+    "removed_bytes": 15353,
+    "removed_LF": 412,
+    "trimmed_U3_has_exactly_full_U0_additions": true
+  }
+}

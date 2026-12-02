@@ -1,0 +1,46 @@
+name: Audit changed-line coverage
+description: Check whether a coverage threshold depends on the choice of shortest Git line edits.
+inputs:
+  base:
+    description: Base revision to compare
+    required: true
+  head:
+    description: Revision on which coverage was collected
+    required: true
+  coverage:
+    description: Path to the head coverage.py JSON file
+    required: true
+  threshold:
+    description: Coverage threshold in percent
+    default: "80"
+  include:
+    description: Repository-relative glob for files with coverage
+    default: "*.py"
+outputs:
+  status:
+    description: pass, fail, sensitive, fail-or-empty, empty, or incomplete
+    value: ${{ steps.audit.outputs.status }}
+runs:
+  using: composite
+  steps:
+    - id: audit
+      shell: bash
+      env:
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_HEAD: ${{ inputs.head }}
+        INPUT_COVERAGE: ${{ inputs.coverage }}
+        INPUT_THRESHOLD: ${{ inputs.threshold }}
+        INPUT_INCLUDE: ${{ inputs.include }}
+      run: |
+        report="$(mktemp)"
+        trap 'rm -f "$report"' EXIT
+        code=0
+        python "$GITHUB_ACTION_PATH/diff_gate.py" --base "$INPUT_BASE" --head "$INPUT_HEAD" \
+          --coverage "$INPUT_COVERAGE" --threshold "$INPUT_THRESHOLD" --include "$INPUT_INCLUDE" >"$report" || code=$?
+        if [ -s "$report" ]; then
+          cat "$report"
+          python -c 'import json,sys; print("status=" + json.load(open(sys.argv[1], encoding="utf-8"))["status"])' "$report" >> "$GITHUB_OUTPUT"
+        else
+          echo 'status=incomplete' >> "$GITHUB_OUTPUT"
+        fi
+        exit "$code"
